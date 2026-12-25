@@ -17,6 +17,9 @@ h1 { margin: .3rem 0; font-size: clamp(2rem, 10vw, 3rem); }
 h2 { margin: 0 0 .7rem; font-size: 1.2rem; }
 .shift-time { font-size: 1.1rem; font-weight: 650; margin: .4rem 0; }
 .subtle { color: #526963; font-size: .92rem; }
+.quick-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.quick-links a { display: inline-block; padding: .65rem .8rem; border-radius: .6rem; background: #e2eee8; color: #173b37; font-weight: 700; text-decoration: none; }
+.quick-links a:focus-visible { outline: 3px solid #d07830; outline-offset: 2px; }
 .card { background: #fff; border: 1px solid #d9e6df; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 3px 12px #173b370a; }
 label { display: block; font-weight: 700; margin-bottom: .5rem; }
 select, input, textarea, button { width: 100%; min-height: 3rem; border-radius: .65rem; font: inherit; }

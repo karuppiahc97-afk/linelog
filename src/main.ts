@@ -35,6 +35,7 @@ function update(next: AppData, success: string): void {
 function renderStartSection(currentData: AppData): HTMLElement {
   const section = document.createElement('section')
   section.className = 'card'
+  section.id = 'start-shift'
   section.innerHTML = '<h2>Start shift</h2><p class="subtle">Every open issue needs a fresh acknowledgement for this shift.</p>'
   const started = shiftStartFor(currentData, selectedLine, selectedShift)
   if (started) {
@@ -124,6 +125,9 @@ function render(): void {
       <h1>Shift ${current.code}</h1>
       <p class="shift-time">${shiftHours(current.code)} · ${current.date}</p>
       <p class="subtle">New issues are logged under this shift. Use the controls below to review another shift.</p>
+      <nav class="quick-links" aria-label="Quick actions">
+        <a href="#log-issue">Log issue</a><a href="#handover">Handover</a><a href="#start-shift">Start shift</a>
+      </nav>
     </section>
     <section class="card context">
       <label for="line">Factory line</label><select id="line"></select>
@@ -192,7 +196,11 @@ function render(): void {
   local.innerHTML = '<h2>Local data</h2><p>Fictional sample records stay in this browser. They do not sync to other devices.</p><button id="reset" type="button" class="secondary">Reset sample data</button>'
   local.querySelector('button')!.addEventListener('click', () => {
     if (!window.confirm('Replace this browser’s LineLog data with fictional sample data?')) return
-    try { update(resetData(window.localStorage, new Date()), 'Fictional sample data restored.') }
+    try {
+      selectedShift = getShift(new Date())
+      leaderName = ''
+      update(resetData(window.localStorage, new Date()), 'Fictional sample data restored.')
+    }
     catch (error) { message = errorMessage(error); render() }
   })
   main.append(local)

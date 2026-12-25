@@ -10,6 +10,7 @@ function label(issue: Issue): string {
 export function issueList(data: AppData, lineId: string, shift: ShiftRef, onClose: (id: string, note: string) => void): HTMLElement {
   const section = document.createElement('section')
   section.className = 'card'
+  section.id = 'issues'
   const heading = document.createElement('h2')
   heading.textContent = 'Issues'
   section.append(heading)

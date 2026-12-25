@@ -4,6 +4,7 @@ import type { AppData, ShiftRef } from '../types'
 export function handover(data: AppData, lineId: string, lineName: string, shift: ShiftRef): HTMLElement {
   const section = document.createElement('section')
   section.className = 'card handover'
+  section.id = 'handover'
   section.innerHTML = '<h2>Handover report</h2><p class="subtle">For the selected line and shift.</p>'
   const report = handoverReport(data, lineId, lineName, shift)
   const preview = document.createElement('pre')

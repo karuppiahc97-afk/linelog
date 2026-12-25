@@ -3,6 +3,7 @@ import type { IssueInput } from '../issues'
 export function issueForm(onSave: (input: IssueInput) => string | undefined): HTMLElement {
   const section = document.createElement('section')
   section.className = 'card'
+  section.id = 'log-issue'
   section.innerHTML = `
     <h2>Log an issue</h2>
     <p class="subtle">Saved under the current device shift.</p>

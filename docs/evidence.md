@@ -116,3 +116,16 @@
 - Why that model: not recorded
 - Codex capability: Repository code editing, test execution, and Git operations
 - Tokens: not recorded
+
+## 2026-12-25 22:47:10 +05:30
+
+- Date: 2026-12-25
+- Time: 22:47:10 +05:30
+- Stage: Stage 3, Milestone 4 build
+- Prompt: Stage 3: Build. Read AGENTS.md, docs/problem.md and docs/plan.md. Milestone 3 passed my manual check. Implement Milestone 4 only. Keep it mobile-first, add its tests, run tests and the build, and fix failures. Tell me what to check by hand. Update docs/evidence.md, include that I manually checked Milestone 3, then commit as "Stage 3: milestone 4" and push.
+- Result: User reported that Milestone 3 passed their manual check. Added a GitHub Pages deployment workflow, mobile quick links, reset context cleanup, deployment instructions, and a full flow test. `npm.cmd test` passed (7 files, 34 tests); `npm.cmd run build` passed. Built asset paths use `/linelog/`. Timed usability and live Pages checks: not recorded. Commit and push outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Repository code editing, test execution, and Git operations
+- Tokens: not recorded
