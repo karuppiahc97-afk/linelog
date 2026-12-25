@@ -5,6 +5,8 @@ import { loadData, resetData, saveData, StorageDataError } from './storage'
 import type { AppData, ShiftRef } from './types'
 import { issueForm } from './ui/issueForm'
 import { issueList } from './ui/issueList'
+import { handover } from './ui/handover'
+import { insights } from './ui/insights'
 
 const lines = [
   { id: 'line-1', name: 'Line 1' },
@@ -180,6 +182,8 @@ function render(): void {
         catch (error) { message = errorMessage(error); render() }
       }),
       renderStartSection(data),
+      handover(data, selectedLine, lines.find((line) => line.id === selectedLine)!.name, selectedShift),
+      insights(data, selectedLine, selectedShift),
     )
   }
 

@@ -41,7 +41,20 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .ack-row button { margin-top: .5rem; }
 .context button { margin-top: 1rem; }
 [hidden] { display: none !important; }
+.handover pre { overflow-wrap: anywhere; white-space: pre-wrap; font: .88rem/1.5 ui-monospace, monospace; background: #f3f7f4; padding: 1rem; border-radius: .6rem; }
+.report-actions { display: grid; gap: .5rem; }
+.chart { border-top: 1px solid #d9e6df; padding-top: 1rem; margin-top: 1rem; }
+.chart h3 { margin: 0; font-size: 1rem; }
+.bar-row p { margin: .9rem 0 .35rem; font-size: .9rem; }
+.bar-track { height: .8rem; background: #e2eee8; border-radius: 1rem; overflow: hidden; }
+.bar-fill { height: 100%; background: #25846f; }
 @media (min-width: 700px) {
   .layout { grid-template-columns: 1fr 1fr; }
   .intro { grid-column: 1 / -1; }
+  .report-actions { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  body * { visibility: hidden; }
+  #handover-report, #handover-report * { visibility: visible; }
+  #handover-report { position: absolute; inset: 0 auto auto 0; width: 100%; margin: 0; padding: 0; background: #fff; color: #000; font-size: 11pt; }
 }
