@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest'
+import { createSampleData } from './sampleData'
+import { isAppData, loadData, resetData, saveData, STORAGE_KEY, StorageDataError } from './storage'
+
+function memoryStorage(): Storage {
+  const values = new Map<string, string>()
+  return {
+    get length() { return values.size },
+    clear() { values.clear() },
+    key(index) { return [...values.keys()][index] ?? null },
+    getItem(key) { return values.get(key) ?? null },
+    removeItem(key) { values.delete(key) },
+    setItem(key, value) { values.set(key, value) },
+  }
+}
+
+const now = new Date(2026, 11, 25, 23, 0)
+
+describe('localStorage data', () => {
+  it('seeds empty storage once and returns the same data after reload', () => {
+    const storage = memoryStorage()
+    const first = loadData(storage, now)
+    expect(first.issues).toHaveLength(2)
+    expect(loadData(storage, new Date(2027, 0, 1))).toEqual(first)
+  })
+
+  it('saves and loads a changed document', () => {
+    const storage = memoryStorage()
+    const data = createSampleData(now)
+    data.issues[0].owner = 'Alex Sample'
+    saveData(storage, data)
+    expect(loadData(storage, now).issues[0].owner).toBe('Alex Sample')
+  })
+
+  it('rejects invalid and unsupported data without overwriting it', () => {
+    const storage = memoryStorage()
+    for (const raw of ['{bad', '{"schemaVersion":99,"issues":[],"acknowledgements":[],"shiftStarts":[]}', '{}']) {
+      storage.setItem(STORAGE_KEY, raw)
+      expect(() => loadData(storage, now)).toThrow(StorageDataError)
+      expect(storage.getItem(STORAGE_KEY)).toBe(raw)
+    }
+  })
+
+  it('validates issue fields and dates before saving', () => {
+    const storage = memoryStorage()
+    const data = createSampleData(now)
+    data.issues[0].originShift.date = '2026-02-30'
+    expect(isAppData(data)).toBe(false)
+    expect(() => saveData(storage, data)).toThrow(StorageDataError)
+    expect(storage.getItem(STORAGE_KEY)).toBeNull()
+  })
+
+  it('replaces unreadable data only after an explicit reset', () => {
+    const storage = memoryStorage()
+    storage.setItem(STORAGE_KEY, '{bad')
+    const data = resetData(storage, now)
+    expect(loadData(storage, now)).toEqual(data)
+    expect(data.issues.every((issue) => issue.owner.endsWith('Sample'))).toBe(true)
+  })
+})

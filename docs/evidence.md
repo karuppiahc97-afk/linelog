@@ -77,3 +77,16 @@
 - Why that model: not recorded
 - Codex capability: Git operations and repository file editing
 - Tokens: not recorded
+
+## 2026-12-25 21:40:17 +05:30
+
+- Date: 2026-12-25
+- Time: 21:40:17 +05:30
+- Stage: Stage 3, Milestone 1 build
+- Prompt: Stage 3: Build. Read AGENTS.md, docs/problem.md and docs/plan.md. Implement Milestone 1 only. Keep it mobile-first and simple; keep calculation logic separate from the UI; add the milestone tests; run tests and build; provide run and manual check instructions; update docs/evidence.md; commit as "Stage 3: milestone 1" and push, including the evidence entry in the same commit.
+- Result: Implemented the TypeScript/Vite/Vitest foundation, shift calculations, versioned localStorage with validation and reset, fictional sample data, and mobile-first shell. `npm.cmd test` passed (3 files, 16 tests); `npm.cmd run build` passed. Commit and push outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Repository code editing, test execution, and Git operations
+- Tokens: not recorded
