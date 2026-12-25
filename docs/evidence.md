@@ -51,3 +51,16 @@
 - Why that model: not recorded
 - Codex capability: Git operations and repository file editing
 - Tokens: not recorded
+
+## 2026-12-25 21:20:44 +05:30
+
+- Date: 2026-12-25
+- Time: 21:20:44 +05:30
+- Stage: Plan
+- Prompt: Stage 2: Plan. Do not write app code. Read AGENTS.md and docs/problem.md. Plan a version I can ship in 2 days using TypeScript, Vite, Vitest, browser localStorage and GitHub Pages. Avoid extra libraries unless clearly needed. Include screens and user flow, mobile first; data model, including issues, shifts and acknowledgements; rules for carry-forward, Start shift blocking and Shift C dates; file structure, with calculation logic separate from the UI; at most 4 milestones, each with acceptance checks and tests; risks, and what to cut first if time runs short. Then save the plan to docs/plan.md and update docs/evidence.md as AGENTS.md requires.
+- Result: Created `docs/plan.md` with the requested two-day implementation plan and no app code.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Repository document editing
+- Tokens: not recorded
