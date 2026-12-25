@@ -9,6 +9,12 @@ export class StorageDataError extends Error {
   }
 }
 
+export class StorageWriteError extends Error {
+  constructor() {
+    super('Could not save LineLog data. Browser storage may be full or unavailable. Free space and try again; the previous saved data was not changed.')
+  }
+}
+
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -65,7 +71,11 @@ export function isAppData(value: unknown): value is AppData {
 
 export function saveData(storage: Storage, data: AppData): void {
   if (!isAppData(data)) throw new StorageDataError()
-  storage.setItem(STORAGE_KEY, JSON.stringify(data))
+  try {
+    storage.setItem(STORAGE_KEY, JSON.stringify(data))
+  } catch {
+    throw new StorageWriteError()
+  }
 }
 
 export function loadData(storage: Storage, now: Date): AppData {

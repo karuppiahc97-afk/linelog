@@ -35,7 +35,9 @@ describe('issue creation and closing', () => {
     expect(() => createIssue({ kind: 'downtime', lineId: 'line-1', owner: '', priority: 'high', reason: 'Jam', minutes: 2 }, A, now, 'x')).toThrow()
     expect(() => createIssue({ kind: 'downtime', lineId: 'line-1', owner: 'Sam', priority: 'high', reason: '', minutes: 2 }, A, now, 'x')).toThrow()
     expect(() => createIssue({ kind: 'downtime', lineId: 'line-1', owner: 'Sam', priority: 'high', reason: 'Jam', minutes: 0 }, A, now, 'x')).toThrow()
+    expect(() => createIssue({ kind: 'downtime', lineId: 'line-1', owner: 'Sam', priority: 'high', reason: 'Jam', minutes: Number.POSITIVE_INFINITY }, A, now, 'x')).toThrow()
     expect(() => createIssue({ kind: 'defect', lineId: 'line-1', owner: 'Sam', priority: 'high', defectType: 'Label', quantity: 1.5 }, A, now, 'x')).toThrow()
+    expect(() => createIssue({ kind: 'defect', lineId: 'line-1', owner: 'Sam', priority: 'high', defectType: 'Label', quantity: 0 }, A, now, 'x')).toThrow()
     expect(() => createIssue({ kind: 'defect', lineId: 'line-1', owner: 'Sam', priority: 'high', defectType: 'Label', quantity: 1, closingNote: ' ' }, A, now, 'x')).toThrow('Closing note')
   })
 
@@ -65,6 +67,15 @@ describe('carry-forward', () => {
   it('does not show future issues in an earlier shift', () => {
     const data = { ...empty(), issues: [{ ...downtime(), originShift: C }] }
     expect(openIssues(data, 'line-1', B)).toHaveLength(0)
+  })
+
+  it('carries a Shift C issue into the next day without changing its origin', () => {
+    const c = { date: '2026-01-01', code: 'C' as const }
+    const next = { date: '2026-01-02', code: 'A' as const }
+    const issue = { ...downtime(), originShift: c }
+    const data = { ...empty(), issues: [issue] }
+    expect(carriedIssues(data, 'line-1', next)).toEqual([issue])
+    expect(data.issues[0].originShift).toEqual(c)
   })
 })
 
@@ -107,5 +118,11 @@ describe('acknowledgement and shift start', () => {
     const data = { ...empty(), issues: [downtime()] }
     expect(() => acknowledgeIssue(data, 'issue-1', 'line-2', B, 'Sam', now, 'ack')).toThrow()
     expect(() => acknowledgeIssue(closeIssue(data, 'issue-1', 'Fixed', now), 'issue-1', 'line-1', B, 'Sam', now, 'ack')).toThrow()
+  })
+
+  it('does not require acknowledgement after an issue is closed', () => {
+    const data = { ...empty(), issues: [downtime()] }
+    const closed = closeIssue(data, 'issue-1', 'Repaired', now)
+    expect(canStartShift(closed, 'line-1', B, 'Sam')).toBe(true)
   })
 })

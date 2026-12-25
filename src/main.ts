@@ -25,8 +25,9 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'The change could not be saved.'
 }
 
-function update(next: AppData, success: string): void {
+function update(next: AppData, success: string, nextShift?: ShiftRef): void {
   saveData(window.localStorage, next)
+  if (nextShift) selectedShift = nextShift
   data = next
   message = success
   render()
@@ -177,8 +178,7 @@ function render(): void {
           const now = new Date()
           const currentShift = getShift(now)
           const issue = createIssue({ ...input, lineId: selectedLine }, currentShift, now, crypto.randomUUID())
-          selectedShift = currentShift
-          update({ ...data!, issues: [...data!.issues, issue] }, 'Issue saved.')
+          update({ ...data!, issues: [...data!.issues, issue] }, 'Issue saved.', currentShift)
         } catch (error) { return errorMessage(error) }
       }),
       issueList(data, selectedLine, selectedShift, (id, note) => {
@@ -196,17 +196,22 @@ function render(): void {
   local.innerHTML = '<h2>Local data</h2><p>Fictional sample records stay in this browser. They do not sync to other devices.</p><button id="reset" type="button" class="secondary">Reset sample data</button>'
   local.querySelector('button')!.addEventListener('click', () => {
     if (!window.confirm('Replace this browser’s LineLog data with fictional sample data?')) return
+    const previousName = leaderName
     try {
-      selectedShift = getShift(new Date())
+      const now = new Date()
+      const restored = resetData(window.localStorage, now)
       leaderName = ''
-      update(resetData(window.localStorage, new Date()), 'Fictional sample data restored.')
+      selectedShift = getShift(now)
+      data = restored
+      message = 'Fictional sample data restored.'
+      render()
     }
-    catch (error) { message = errorMessage(error); render() }
+    catch (error) { leaderName = previousName; message = errorMessage(error); render() }
   })
   main.append(local)
   app.append(header, main)
 }
 
 try { data = loadData(window.localStorage, new Date()) }
-catch (error) { message = error instanceof StorageDataError ? error.message : 'Browser storage is unavailable.' }
+catch (error) { message = error instanceof StorageDataError ? error.message : errorMessage(error) }
 render()

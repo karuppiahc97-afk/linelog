@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createSampleData } from './sampleData'
 import { acknowledgeIssue, startShift } from './issues'
-import { isAppData, loadData, resetData, saveData, STORAGE_KEY, StorageDataError } from './storage'
+import { isAppData, loadData, resetData, saveData, STORAGE_KEY, StorageDataError, StorageWriteError } from './storage'
 
 function memoryStorage(): Storage {
   const values = new Map<string, string>()
@@ -67,5 +67,32 @@ describe('localStorage data', () => {
     const data = resetData(storage, now)
     expect(loadData(storage, now)).toEqual(data)
     expect(data.issues.every((issue) => issue.owner.endsWith('Sample'))).toBe(true)
+  })
+
+  it('preserves the last saved document when storage is full', () => {
+    const storage = memoryStorage()
+    const original = createSampleData(now)
+    saveData(storage, original)
+    const saved = storage.getItem(STORAGE_KEY)
+    const full = { ...storage, setItem: () => { throw new DOMException('Full', 'QuotaExceededError') } }
+    const changed = { ...original, issues: [] }
+    expect(() => saveData(full, changed)).toThrow(StorageWriteError)
+    expect(storage.getItem(STORAGE_KEY)).toBe(saved)
+  })
+
+  it('reports a full browser on first load without creating sample data', () => {
+    const storage = memoryStorage()
+    const full = { ...storage, setItem: () => { throw new DOMException('Full', 'QuotaExceededError') } }
+    expect(() => loadData(full, now)).toThrow(StorageWriteError)
+    expect(storage.getItem(STORAGE_KEY)).toBeNull()
+  })
+
+  it('does not replace saved data when reset fails for lack of space', () => {
+    const storage = memoryStorage()
+    const original = createSampleData(now)
+    saveData(storage, original)
+    const full = { ...storage, setItem: () => { throw new DOMException('Full', 'QuotaExceededError') } }
+    expect(() => resetData(full, new Date(2027, 0, 1))).toThrow(StorageWriteError)
+    expect(loadData(storage, now)).toEqual(original)
   })
 })

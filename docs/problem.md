@@ -61,3 +61,22 @@ Login, authentication, backend, database, cross-device syncing, machine or PLC c
 8. The handover report for a selected line and shift is generated with one action and can be copied or printed. It shows the line, shift, relevant issue details, and unresolved issues for the next leader.
 9. Fictional sample data can be loaded. Reset clears the current browser's LineLog data and restores that sample data.
 10. The app runs as a static site on GitHub Pages without a backend and remains usable on a phone-sized viewport.
+
+## Stage 4 acceptance check
+
+Status reflects the automated tests, the live deployment check, and the user's report that manual testing worked. The timed first-time-user test has no recorded duration.
+
+| Criterion | Status | Evidence |
+| --- | --- | --- |
+| 1. Under two minutes | Not tested | No first-time-user time was recorded. |
+| 2. Save both issue types and reload | Passed | Issue validation and storage round-trip tests; user-reported manual check. |
+| 3. Closing note and closed-issue behavior | Passed | Immediate and later closure tests, including blank-note rejection and exclusion from open lists. |
+| 4. Carry-forward and fresh acknowledgements | Passed | A/B/C and next-day carry-forward tests; per-shift acknowledgement tests. |
+| 5. Start shift gate and retained acknowledgements | Passed | Missing-name, missing-acknowledgement, zero-open, and reload tests. |
+| 6. Shift boundaries and overnight C date | Passed | Boundary, year-change, month-change, and leap-year tests. |
+| 7. No double counting in Pareto | Passed | Origin-shift filtering, grouping, cumulative percentage, carry-forward, and acknowledgement tests. |
+| 8. Copyable and printable report | Passed | Report selection/content tests and user-reported manual check of site behavior. |
+| 9. Fictional sample data and reset | Passed | Seed, reset, corrupted-data recovery, and full-storage failure tests; user-reported manual check. |
+| 10. Static GitHub Pages and phone use | Passed | Live Pages site and successful deployment workflow verified; user reported manual testing worked. |
+
+See [testing.md](testing.md) for the bug and fix record. No criterion was marked failed after the fixes and checks above.

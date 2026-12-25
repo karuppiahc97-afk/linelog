@@ -22,6 +22,11 @@ describe('getShift', () => {
     expect(getShift(at(2027, 1, 1, 2))).toEqual({ code: 'C', date: '2026-12-31' })
   })
 
+  it('uses the previous month for C at midnight', () => {
+    expect(getShift(at(2026, 3, 1, 0))).toEqual({ code: 'C', date: '2026-02-28' })
+    expect(getShift(at(2028, 3, 1, 0))).toEqual({ code: 'C', date: '2028-02-29' })
+  })
+
   it('rejects an invalid clock value', () => {
     expect(() => getShift(new Date(Number.NaN))).toThrow('Invalid date')
   })

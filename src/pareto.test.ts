@@ -46,4 +46,15 @@ describe('Pareto totals', () => {
     expect(paretoRows(acknowledged, 'line-1', A, 'downtime')).toEqual(paretoRows(original, 'line-1', A, 'downtime'))
     expect(paretoRows(acknowledged, 'line-1', B, 'downtime')).toEqual([])
   })
+
+  it('sorts equal totals by label and ends at 100 percent', () => {
+    const base = data()
+    const tied = { ...base, issues: [
+      createIssue({ kind: 'downtime', lineId: 'line-1', owner: 'Sam', priority: 'low', reason: 'Zebra', minutes: 5 }, A, now, 'z'),
+      createIssue({ kind: 'downtime', lineId: 'line-1', owner: 'Sam', priority: 'low', reason: 'Alpha', minutes: 5 }, A, now, 'a'),
+    ] }
+    const rows = paretoRows(tied, 'line-1', A, 'downtime')
+    expect(rows.map((row) => row.label)).toEqual(['Alpha', 'Zebra'])
+    expect(rows.map((row) => row.cumulativePercent)).toEqual([50, 100])
+  })
 })
