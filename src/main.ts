@@ -26,7 +26,7 @@ function errorMessage(error: unknown): string {
 }
 
 function update(next: AppData, success: string, nextShift?: ShiftRef): void {
-  saveData(window.localStorage, next)
+  saveData(window.localStorage, next, data)
   if (nextShift) selectedShift = nextShift
   data = next
   message = success
@@ -69,6 +69,7 @@ function renderStartSection(currentData: AppData): HTMLElement {
     const refresh = () => {
       const ack = acknowledgementFor(currentData, issue.id, selectedLine, selectedShift)
       button.textContent = ack?.leaderName === name.value.trim() ? 'Acknowledged ✓' : 'Acknowledge'
+      button.setAttribute('aria-label', `${button.textContent}: ${detail.textContent}`)
       button.disabled = !name.value.trim() || ack?.leaderName === name.value.trim()
     }
     button.addEventListener('click', () => {

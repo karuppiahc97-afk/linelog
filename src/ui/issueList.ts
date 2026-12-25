@@ -39,6 +39,7 @@ export function issueList(data: AppData, lineId: string, shift: ShiftRef, onClos
     } else {
       const form = document.createElement('form')
       form.innerHTML = '<label>Closing note<textarea rows="2" required></textarea></label><button type="submit" class="secondary">Close issue</button>'
+      form.querySelector('button')!.setAttribute('aria-label', `Close issue: ${label(issue)}`)
       form.addEventListener('submit', (event) => {
         event.preventDefault()
         onClose(issue.id, form.querySelector('textarea')!.value)

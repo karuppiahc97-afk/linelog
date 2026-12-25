@@ -42,7 +42,7 @@ export function createIssue(input: IssueInput, shift: ShiftRef, now: Date, id: s
     return { ...base, kind: 'downtime', reason, minutes: input.minutes }
   }
   const defectType = required(input.defectType, 'Defect type')
-  if (!Number.isInteger(input.quantity) || input.quantity <= 0) throw new Error('Quantity must be a positive whole number.')
+  if (!Number.isSafeInteger(input.quantity) || input.quantity <= 0) throw new Error('Quantity must be a positive whole number.')
   return { ...base, kind: 'defect', defectType, quantity: input.quantity }
 }
 
@@ -69,8 +69,11 @@ export function carriedIssues(data: AppData, lineId: string, shift: ShiftRef): I
 }
 
 export function acknowledgementFor(data: AppData, issueId: string, lineId: string, shift: ShiftRef) {
-  return data.acknowledgements.find((ack) => ack.issueId === issueId && ack.lineId === lineId
-    && compareShifts(ack.shift, shift) === 0)
+  for (let index = data.acknowledgements.length - 1; index >= 0; index--) {
+    const ack = data.acknowledgements[index]
+    if (ack.issueId === issueId && ack.lineId === lineId && compareShifts(ack.shift, shift) === 0) return ack
+  }
+  return undefined
 }
 
 export function shiftStartFor(data: AppData, lineId: string, shift: ShiftRef) {
@@ -86,13 +89,10 @@ export function acknowledgeIssue(
   if (Number.isNaN(now.getTime())) throw new Error('Invalid time.')
   if (shiftStartFor(data, lineId, shift)) throw new Error('This shift has already started.')
   if (!openIssues(data, lineId, shift).some((issue) => issue.id === issueId)) throw new Error('Open issue not found for this shift.')
-  const existing = acknowledgementFor(data, issueId, lineId, shift)
-  const ack = { id: existing?.id ?? id, issueId, lineId, shift, leaderName: name, acknowledgedAt: now.toISOString() }
+  const ack = { id, issueId, lineId, shift, leaderName: name, acknowledgedAt: now.toISOString() }
   return {
     ...data,
-    acknowledgements: existing
-      ? data.acknowledgements.map((item) => item.id === existing.id ? ack : item)
-      : [...data.acknowledgements, ack],
+    acknowledgements: [...data.acknowledgements, ack],
   }
 }
 

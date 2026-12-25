@@ -38,6 +38,7 @@ describe('issue creation and closing', () => {
     expect(() => createIssue({ kind: 'downtime', lineId: 'line-1', owner: 'Sam', priority: 'high', reason: 'Jam', minutes: Number.POSITIVE_INFINITY }, A, now, 'x')).toThrow()
     expect(() => createIssue({ kind: 'defect', lineId: 'line-1', owner: 'Sam', priority: 'high', defectType: 'Label', quantity: 1.5 }, A, now, 'x')).toThrow()
     expect(() => createIssue({ kind: 'defect', lineId: 'line-1', owner: 'Sam', priority: 'high', defectType: 'Label', quantity: 0 }, A, now, 'x')).toThrow()
+    expect(() => createIssue({ kind: 'defect', lineId: 'line-1', owner: 'Sam', priority: 'high', defectType: 'Label', quantity: Number.MAX_SAFE_INTEGER + 1 }, A, now, 'x')).toThrow()
     expect(() => createIssue({ kind: 'defect', lineId: 'line-1', owner: 'Sam', priority: 'high', defectType: 'Label', quantity: 1, closingNote: ' ' }, A, now, 'x')).toThrow('Closing note')
   })
 
@@ -95,15 +96,18 @@ describe('acknowledgement and shift start', () => {
     expect(() => acknowledgeIssue(started, 'issue-1', 'line-1', B, 'Sam', now, 'ack-2')).toThrow()
   })
 
-  it('requires a new acknowledgement in each new shift without duplicating one within a shift', () => {
+  it('requires a new acknowledgement in each new shift and retains corrections', () => {
     const data = { ...empty(), issues: [downtime()] }
     const b = acknowledgeIssue(data, 'issue-1', 'line-1', B, 'Sam', now, 'ack-1')
     const repeated = acknowledgeIssue(b, 'issue-1', 'line-1', B, 'Alex', now, 'ack-2')
-    expect(repeated.acknowledgements).toHaveLength(1)
-    expect(repeated.acknowledgements[0].leaderName).toBe('Alex')
+    expect(repeated.acknowledgements).toHaveLength(2)
+    expect(repeated.acknowledgements[0]).toMatchObject({ id: 'ack-1', leaderName: 'Sam', acknowledgedAt: now.toISOString() })
+    expect(repeated.acknowledgements[1]).toMatchObject({ id: 'ack-2', leaderName: 'Alex' })
+    expect(canStartShift(repeated, 'line-1', B, 'Sam')).toBe(false)
+    expect(canStartShift(repeated, 'line-1', B, 'Alex')).toBe(true)
     expect(canStartShift(repeated, 'line-1', C, 'Alex')).toBe(false)
     const c = acknowledgeIssue(repeated, 'issue-1', 'line-1', C, 'Alex', now, 'ack-3')
-    expect(c.acknowledgements).toHaveLength(2)
+    expect(c.acknowledgements).toHaveLength(3)
     expect(canStartShift(c, 'line-1', C, 'Alex')).toBe(true)
   })
 

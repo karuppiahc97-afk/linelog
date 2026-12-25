@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createSampleData } from './sampleData'
 import { acknowledgeIssue, startShift } from './issues'
-import { isAppData, loadData, resetData, saveData, STORAGE_KEY, StorageDataError, StorageWriteError } from './storage'
+import { isAppData, loadData, resetData, saveData, STORAGE_KEY, StorageConflictError, StorageDataError, StorageWriteError } from './storage'
 
 function memoryStorage(): Storage {
   const values = new Map<string, string>()
@@ -59,6 +59,29 @@ describe('localStorage data', () => {
     expect(isAppData(data)).toBe(false)
     expect(() => saveData(storage, data)).toThrow(StorageDataError)
     expect(storage.getItem(STORAGE_KEY)).toBeNull()
+  })
+
+  it('rejects duplicate issue IDs and acknowledgements for a different line', () => {
+    const storage = memoryStorage()
+    const data = createSampleData(now)
+    const duplicate = { ...data, issues: [...data.issues, { ...data.issues[0] }] }
+    expect(() => saveData(storage, duplicate)).toThrow(StorageDataError)
+    const wrongLine = { ...data, acknowledgements: [{ id: 'ack-1', issueId: data.issues[0].id,
+      lineId: 'line-2', leaderName: 'Sam Sample', shift: data.issues[0].originShift,
+      acknowledgedAt: now.toISOString() }] }
+    expect(() => saveData(storage, wrongLine)).toThrow(StorageDataError)
+    const malformedOpen = { ...data, issues: [{ ...data.issues[0], closedAt: 'bad time' }, data.issues[1]] }
+    expect(() => saveData(storage, malformedOpen)).toThrow(StorageDataError)
+  })
+
+  it('refuses to overwrite a change made in another tab', () => {
+    const storage = memoryStorage()
+    const firstTab = loadData(storage, now)
+    const secondTab = loadData(storage, now)
+    const latest = { ...secondTab, issues: [...secondTab.issues, { ...secondTab.issues[0], id: 'new-issue' }] }
+    saveData(storage, latest, secondTab)
+    expect(() => saveData(storage, { ...firstTab, issues: [] }, firstTab)).toThrow(StorageConflictError)
+    expect(loadData(storage, now)).toEqual(latest)
   })
 
   it('replaces unreadable data only after an explicit reset', () => {
