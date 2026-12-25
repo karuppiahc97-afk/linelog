@@ -19,13 +19,28 @@ h2 { margin: 0 0 .7rem; font-size: 1.2rem; }
 .subtle { color: #526963; font-size: .92rem; }
 .card { background: #fff; border: 1px solid #d9e6df; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 3px 12px #173b370a; }
 label { display: block; font-weight: 700; margin-bottom: .5rem; }
-select, button { width: 100%; min-height: 3rem; border-radius: .65rem; font: inherit; }
-select { padding: .55rem; border: 1px solid #8ba89d; background: #fff; color: inherit; }
+select, input, textarea, button { width: 100%; min-height: 3rem; border-radius: .65rem; font: inherit; }
+select, input, textarea { padding: .55rem; border: 1px solid #8ba89d; background: #fff; color: inherit; }
+textarea { resize: vertical; }
+form label, .context label { margin-top: 1rem; }
+form button { margin-top: 1rem; }
+.check { display: flex; align-items: center; gap: .65rem; }
+.check input { width: 1.3rem; min-height: 1.3rem; height: 1.3rem; }
 button { border: 0; background: #173b37; color: #fff; font-weight: 700; cursor: pointer; padding: .6rem 1rem; }
-button:focus-visible, select:focus-visible { outline: 3px solid #d07830; outline-offset: 2px; }
+button.secondary { background: #e2eee8; color: #173b37; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #d07830; outline-offset: 2px; }
 .metric { display: flex; align-items: baseline; gap: .6rem; margin-top: 1.3rem; }
 .metric strong { font-size: 2rem; }
 #message:not(:empty) { margin-bottom: 0; color: #6d3e00; }
+.error { color: #a22b16; }
+.issue, .ack-row { border-top: 1px solid #d9e6df; padding: 1rem 0; }
+.issue h3 { margin: 0 0 .4rem; font-size: 1rem; }
+.issue p, .ack-row p { margin: .4rem 0; }
+.ack-list { margin: 1rem 0; }
+.ack-row button { margin-top: .5rem; }
+.context button { margin-top: 1rem; }
+[hidden] { display: none !important; }
 @media (min-width: 700px) {
   .layout { grid-template-columns: 1fr 1fr; }
   .intro { grid-column: 1 / -1; }

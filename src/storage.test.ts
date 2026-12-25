@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createSampleData } from './sampleData'
+import { acknowledgeIssue, startShift } from './issues'
 import { isAppData, loadData, resetData, saveData, STORAGE_KEY, StorageDataError } from './storage'
 
 function memoryStorage(): Storage {
@@ -30,6 +31,16 @@ describe('localStorage data', () => {
     data.issues[0].owner = 'Alex Sample'
     saveData(storage, data)
     expect(loadData(storage, now).issues[0].owner).toBe('Alex Sample')
+  })
+
+  it('preserves acknowledgements and shift starts after reload', () => {
+    const storage = memoryStorage()
+    const data = createSampleData(now)
+    const nextShift = { date: '2026-12-26', code: 'A' as const }
+    const acknowledged = acknowledgeIssue(data, 'sample-downtime-1', 'line-1', nextShift, 'Sam Sample', now, 'ack-1')
+    const started = startShift(acknowledged, 'line-1', nextShift, 'Sam Sample', now)
+    saveData(storage, started)
+    expect(loadData(storage, now)).toEqual(started)
   })
 
   it('rejects invalid and unsupported data without overwriting it', () => {
