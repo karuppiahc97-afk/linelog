@@ -84,7 +84,7 @@
 - Time: 21:40:17 +05:30
 - Stage: Stage 3, Milestone 1 build
 - Prompt: Stage 3: Build. Read AGENTS.md, docs/problem.md and docs/plan.md. Implement Milestone 1 only. Keep it mobile-first and simple; keep calculation logic separate from the UI; add the milestone tests; run tests and build; provide run and manual check instructions; update docs/evidence.md; commit as "Stage 3: milestone 1" and push, including the evidence entry in the same commit.
-- Result: Implemented the TypeScript/Vite/Vitest foundation, shift calculations, versioned localStorage with validation and reset, fictional sample data, and mobile-first shell. `npm.cmd test` passed (3 files, 16 tests); `npm.cmd run build` passed. Commit and push outcome: not recorded.
+- Result: Implemented the TypeScript/Vite/Vitest foundation, shift calculations, versioned localStorage with validation and reset, fictional sample data, and mobile-first shell. `npm.cmd test` passed (3 files, 16 tests); `npm.cmd run build` passed. Commit and push were not completed: Git could not create `.git/index.lock` because of workspace permissions.
 - Model: GPT-6
 - Effort: not recorded
 - Why that model: not recorded
@@ -97,7 +97,7 @@
 - Time: 22:32:46 +05:30
 - Stage: Stage 3, Milestone 2 build
 - Prompt: Stage 3: Build. Read AGENTS.md, docs/problem.md and docs/plan.md. Milestone 1 passed my manual check. Implement Milestone 2 only. Keep it mobile-first, add its tests, run tests and the build, and fix failures. Tell me what to check by hand. Update docs/evidence.md, include that I manually checked Milestone 1, then commit as "Stage 3: milestone 2" and push.
-- Result: User reported that Milestone 1 passed their manual check. Implemented issue logging and closing, carry-forward, per-shift acknowledgements, Start shift blocking, and mobile-first screens. `npm.cmd test` passed (4 files, 27 tests); `npm.cmd run build` passed. Commit and push outcome: not recorded.
+- Result: User reported that Milestone 1 passed their manual check. Implemented issue logging and closing, carry-forward, per-shift acknowledgements, Start shift blocking, and mobile-first screens. `npm.cmd test` passed (4 files, 27 tests); `npm.cmd run build` passed. Commit and push were not completed: Git could not create `.git/index.lock` because of workspace permissions.
 - Model: GPT-6
 - Effort: not recorded
 - Why that model: not recorded
@@ -110,7 +110,7 @@
 - Time: 22:41:46 +05:30
 - Stage: Stage 3, Milestone 3 build
 - Prompt: Stage 3: Build. Read AGENTS.md, docs/problem.md and docs/plan.md. Milestone 2 passed my manual check. Implement Milestone 3 only. Keep it mobile-first, add its tests, run tests and the build, and fix failures. Tell me what to check by hand. Update docs/evidence.md, include that I manually checked Milestone 2, then commit as "Stage 3: milestone 3" and push.
-- Result: User reported that Milestone 2 passed their manual check. Implemented copy and print handover report and two mobile-friendly Pareto charts, with calculations separate from the UI. `npm.cmd test` passed (6 files, 33 tests); `npm.cmd run build` passed. Commit and push outcome: not recorded.
+- Result: User reported that Milestone 2 passed their manual check. Implemented copy and print handover report and two mobile-friendly Pareto charts, with calculations separate from the UI. `npm.cmd test` passed (6 files, 33 tests); `npm.cmd run build` passed. Commit and push were not completed: Git could not create `.git/index.lock` because of workspace permissions.
 - Model: GPT-6
 - Effort: not recorded
 - Why that model: not recorded
@@ -123,7 +123,7 @@
 - Time: 22:47:10 +05:30
 - Stage: Stage 3, Milestone 4 build
 - Prompt: Stage 3: Build. Read AGENTS.md, docs/problem.md and docs/plan.md. Milestone 3 passed my manual check. Implement Milestone 4 only. Keep it mobile-first, add its tests, run tests and the build, and fix failures. Tell me what to check by hand. Update docs/evidence.md, include that I manually checked Milestone 3, then commit as "Stage 3: milestone 4" and push.
-- Result: User reported that Milestone 3 passed their manual check. Added a GitHub Pages deployment workflow, mobile quick links, reset context cleanup, deployment instructions, and a full flow test. `npm.cmd test` passed (7 files, 34 tests); `npm.cmd run build` passed. Built asset paths use `/linelog/`. Timed usability and live Pages checks: not recorded. Commit and push outcome: not recorded.
+- Result: User reported that Milestone 3 passed their manual check. Added a GitHub Pages deployment workflow, mobile quick links, reset context cleanup, deployment instructions, and a full flow test. `npm.cmd test` passed (7 files, 34 tests); `npm.cmd run build` passed. Built asset paths use `/linelog/`. Timed usability and live Pages checks: not recorded. Commit and push were not completed: Git could not create `.git/index.lock` because of workspace permissions.
 - Model: GPT-6
 - Effort: not recorded
 - Why that model: not recorded
@@ -136,7 +136,7 @@
 - Time: 23:01:48 +05:30
 - Stage: Stage 4 testing
 - Prompt: Stage 4: Test. All four milestones are built and the site is live. I manually tested it and everything worked fine. The first-time-user timed test has no recorded time, so mark it "not tested". Test carry-forward, acknowledgement, overnight shifts, Pareto percentages, invalid input and corrupted or full localStorage. Add missing tests, fix bugs and record each bug with its fix. Check every acceptance criterion in docs/problem.md and mark it passed, failed or not tested. Update docs/evidence.md, commit as "Stage 4: testing" and push.
-- Result: User reported successful manual testing. Added edge tests, fixed three storage failure-path bugs, recorded each fix in `docs/testing.md`, and marked all ten acceptance criteria in `docs/problem.md` (one not tested for missing timed result; nine passed). `npm.cmd test` passed (7 files, 41 tests); `npm.cmd run build` passed. Commit and push outcome: not recorded.
+- Result: User reported successful manual testing. Added edge tests, fixed three storage failure-path bugs, recorded each fix in `docs/testing.md`, and marked all ten acceptance criteria in `docs/problem.md` (one not tested for missing timed result; nine passed). `npm.cmd test` passed (7 files, 41 tests); `npm.cmd run build` passed. Commit and push were not completed: Git could not create `.git/index.lock` because of workspace permissions.
 - Model: GPT-6
 - Effort: not recorded
 - Why that model: not recorded
@@ -175,7 +175,7 @@
 - Time: 10:33:33 +05:30
 - Stage: PR #1 review comment check
 - Prompt: Read the review comments on PR #1. Fix the valid ones on review-fixes, explain any you reject, record both in docs/review.md and docs/evidence.md, then push.
-- Result: Checked PR #1 conversation comments, submitted reviews, and inline comments through the GitHub API. Only the owner's `@codex review` request was present. No findings were available to accept, reject, fix, or test. Recorded the pending status in `docs/review.md`. Commit and push outcome: not recorded.
+- Result: Checked PR #1 conversation comments, submitted reviews, and inline comments through the GitHub API. Only the owner's `@codex review` request was present. No findings were available to accept, reject, fix, or test. Recorded the pending status in `docs/review.md`. Commit and push were not completed: Git could not create `.git/index.lock` because of workspace permissions.
 - Model: GPT-6
 - Effort: not recorded
 - Why that model: not recorded
@@ -227,7 +227,7 @@
 - Time: 13:06:00 +05:30
 - Stage: Local Codex review fix
 - Prompt: Fix the P2 finding on feature-templates: selecting a template must keep minutes or quantity already entered, with each value remaining in its own field when switching types. Add a test that fails before and passes after, run all tests and build, document the finding and fix in docs/review.md and docs/evidence.md as a local Codex review, commit as "Fix template clearing entered amounts" and push.
-- Result: Added a DOM interaction test that failed before the fix because tapping a defect template erased `12.5` entered minutes. Removed the template click handler's resets of minutes and quantity. After the fix, `npm.cmd test` passed (10 files, 52 tests) and `npm.cmd run build` passed. Documented the local review in docs/review.md. Commit and push outcome: not recorded.
+- Result: Added a DOM interaction test that failed before the fix because tapping a defect template erased `12.5` entered minutes. Removed the template click handler's resets of minutes and quantity. After the fix, `npm.cmd test` passed (10 files, 52 tests) and `npm.cmd run build` passed. Documented the local review in docs/review.md. Commit and push were not completed: Git could not create `.git/index.lock` because of workspace permissions.
 - Model: GPT-6
 - Effort: not recorded
 - Why that model: not recorded
@@ -295,3 +295,16 @@ Session metadata and final recorded thread token totals from JSONL sessions whos
 - Date: 2026-12-26; Time: 2026-12-26T04:59:37.724Z; Stage: not recorded; Model: codex-auto-review; Reasoning effort: not recorded; Tokens: 4545943
 - Date: 2026-12-26; Time: 2026-12-26T07:28:59.763Z; Stage: not recorded; Model: gpt-6-sol; Reasoning effort: not recorded; Tokens: 83295
 - Date: 2026-12-26; Time: 2026-12-26T09:15:14.829Z; Stage: not recorded; Model: gpt-6-luna; Reasoning effort: not recorded; Tokens: 163311
+
+## 2026-12-26 14:52:39 +05:30
+
+- Date: 2026-12-26
+- Time: 14:52:39 +05:30
+- Stage: Stage 6: Documentation
+- Prompt: Write README.md for LineLog with the live URL, problem, users, carry-forward and acknowledgement hook, features, usage, Windows commands, project structure, documentation links, limitations, and Codex usage based only on docs/evidence.md and docs/review.md. Check commands and links, run tests and build, commit as "Stage 6: documentation", and push.
+- Result: Rewrote README.md with the requested content. Confirmed all five linked documentation files exist. `npm.cmd test` passed (10 files, 52 tests); `npm.cmd run build` passed. A request to the live URL could not connect from this environment. Commit and push were not completed: Git could not create `.git/index.lock` because of workspace permissions.
+- Model: GPT-6 Luna
+- Effort: High
+- Why that model: User specified GPT-6 Luna at high effort because documentation is a small, well-defined task.
+- Codex capability: Repository documentation editing, command and link verification, test execution, build verification, and Git operations
+- Tokens: not recorded
