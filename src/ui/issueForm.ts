@@ -51,8 +51,6 @@ export function issueForm(onSave: (input: IssueInput) => string | undefined): HT
       showKindFields()
       const detail = template.kind === 'downtime' ? '#reason' : '#defect-type'
       find<HTMLInputElement>(detail).value = template.reason
-      find<HTMLInputElement>('#minutes').value = ''
-      find<HTMLInputElement>('#quantity').value = ''
       find<HTMLElement>('#form-error').textContent = ''
     })
     templates.append(button)

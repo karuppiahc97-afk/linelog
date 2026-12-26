@@ -220,3 +220,16 @@
 - Why that model: not recorded
 - Codex capability: Git operations and GitHub pull request creation
 - Tokens: not recorded
+
+## 2026-12-26 13:06:00 +05:30
+
+- Date: 2026-12-26
+- Time: 13:06:00 +05:30
+- Stage: Local Codex review fix
+- Prompt: Fix the P2 finding on feature-templates: selecting a template must keep minutes or quantity already entered, with each value remaining in its own field when switching types. Add a test that fails before and passes after, run all tests and build, document the finding and fix in docs/review.md and docs/evidence.md as a local Codex review, commit as "Fix template clearing entered amounts" and push.
+- Result: Added a DOM interaction test that failed before the fix because tapping a defect template erased `12.5` entered minutes. Removed the template click handler's resets of minutes and quantity. After the fix, `npm.cmd test` passed (10 files, 52 tests) and `npm.cmd run build` passed. Documented the local review in docs/review.md. Commit and push outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Repository editing, regression test execution, and build verification
+- Tokens: not recorded

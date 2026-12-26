@@ -5,7 +5,7 @@ The header uses the fictional company `XYZ Manufacturing`. Tap an issue template
 
 ## Run locally
 
-Use Node.js 24 or newer. In PowerShell:
+Use Node.js 24.15 or newer. In PowerShell:
 
 ```powershell
 npm.cmd ci
