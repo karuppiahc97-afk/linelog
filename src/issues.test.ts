@@ -31,6 +31,15 @@ describe('issue creation and closing', () => {
     expect(issue).toMatchObject({ kind: 'defect', quantity: 3, status: 'closed', closingNote: 'Adjusted guide.' })
   })
 
+  it('keeps an optional free-typed machine name and omits a blank one', () => {
+    const named = createIssue({ kind: 'downtime', lineId: 'line-1', machineName: ' Custom Press ',
+      owner: 'Alex', priority: 'medium', reason: 'Machine breakdown', minutes: 9 }, A, now, 'named')
+    expect(named.machineName).toBe('Custom Press')
+    const unnamed = createIssue({ kind: 'downtime', lineId: 'line-1', machineName: '  ',
+      owner: 'Alex', priority: 'medium', reason: 'Machine breakdown', minutes: 9 }, A, now, 'unnamed')
+    expect(unnamed).not.toHaveProperty('machineName')
+  })
+
   it('rejects missing details and non-positive measures', () => {
     expect(() => createIssue({ kind: 'downtime', lineId: 'line-1', owner: '', priority: 'high', reason: 'Jam', minutes: 2 }, A, now, 'x')).toThrow()
     expect(() => createIssue({ kind: 'downtime', lineId: 'line-1', owner: 'Sam', priority: 'high', reason: '', minutes: 2 }, A, now, 'x')).toThrow()

@@ -10,6 +10,7 @@ body { margin: 0; }
 .topbar { background: #173b37; color: #fff; padding: 1rem max(1rem, calc((100vw - 960px) / 2)); }
 .brand { font-size: 1.3rem; font-weight: 750; }
 .topbar p { margin: .25rem 0 0; color: #d2e4dd; }
+.topbar .company-name { margin: 0 0 .35rem; font-size: .85rem; font-weight: 700; letter-spacing: .04em; }
 .layout { width: min(100% - 2rem, 960px); margin: 1.5rem auto; display: grid; gap: 1rem; }
 .intro { padding: .5rem 0; }
 .eyebrow { margin: 0; font-size: .75rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: #38665b; }
@@ -27,6 +28,8 @@ select, input, textarea { padding: .55rem; border: 1px solid #8ba89d; background
 textarea { resize: vertical; }
 form label, .context label { margin-top: 1rem; }
 form button { margin-top: 1rem; }
+.template-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: 1rem 0; }
+.template-list button { width: 100%; min-height: 3.25rem; padding: .5rem; font-size: .9rem; }
 .check { display: flex; align-items: center; gap: .65rem; }
 .check input { width: 1.3rem; min-height: 1.3rem; height: 1.3rem; }
 button { border: 0; background: #173b37; color: #fff; font-weight: 700; cursor: pointer; padding: .6rem 1rem; }

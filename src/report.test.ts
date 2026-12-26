@@ -29,10 +29,18 @@ describe('handover report', () => {
     const text = handoverReport(data(), 'line-1', 'Line 1', B)
     expect(text).toContain('Line 1 — 2026-01-01 Shift B')
     expect(text).toContain('Open for next leader (2)')
-    expect(text).toContain('Jam, 12 min; first logged 2026-01-01 Shift A; owner: Alex; priority: high; status: open')
+    expect(text).toContain('Jam, 12 min; location: Line 1; first logged 2026-01-01 Shift A; owner: Alex; priority: high; status: open')
     expect(text).toContain('Label, quantity 3')
     expect(text).toContain('closing note: Adjusted')
     expect(text).not.toContain('Other, quantity 2')
+  })
+
+  it('shows the line and optional machine in the handover text', () => {
+    const withMachine = data()
+    withMachine.issues[0].machineName = '<Custom Press>'
+    const text = handoverReport(withMachine, 'line-1', 'Line 1', B)
+    expect(text).toContain('location: Line 1 · <Custom Press>')
+    expect(text).toContain('location: Line 1; first logged')
   })
 
   it('shows an explicit empty state', () => {

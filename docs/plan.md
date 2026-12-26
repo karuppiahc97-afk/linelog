@@ -80,3 +80,12 @@ Keep functions small and avoid putting shift calculations, totals, or eligibilit
 - **Identity is self-entered:** the name is an audit note only. Label it plainly; do not imply authentication.
 - **Two-day schedule:** finish the carry-forward and start gate before visual polish. If time runs short, cut optional filters, animations, chart decoration, and extra sample records first. Use simple accessible bars for Pareto and plain print CSS. Keep both charts, copy/print, reset, and the core handover path.
 - **Deployment path:** GitHub Pages may serve under a repository subpath. Check Vite's base setting and open the deployed site before calling it shipped.
+
+## Follow-up: issue templates and machine names
+
+- Keep `XYZ Manufacturing` in one config constant and render it as plain text in the header.
+- Offer eight tap targets above the issue form. A template changes only the issue kind and reason or defect type; minutes and quantity remain for the user to enter. Keep all form fields editable.
+- Use a free-text machine field with a datalist of fictional suggestions. Trim the value when creating an issue and omit the property when blank.
+- Keep schema version 1 and the existing storage key. Accept an absent machine name in saved issues; validate a present one as non-empty text. Avoid a migration that rewrites older data on load.
+- Show line and machine together in the issue list and report. Put typed values into DOM `textContent` and the report's plain text preview.
+- Check template mappings, machine normalization, older-data round trips, malformed storage data, and report location with Vitest. Run the full test suite and build; manually check the phone layout and template editing.

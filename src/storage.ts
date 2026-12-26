@@ -44,6 +44,7 @@ function shift(value: unknown): boolean {
 function issue(value: unknown): boolean {
   if (!record(value)) return false
   if (![value.id, value.lineId, value.owner].every(text)) return false
+  if (value.machineName !== undefined && !text(value.machineName)) return false
   if (!shift(value.originShift) || !timestamp(value.createdAt)) return false
   if (!['low', 'medium', 'high'].includes(String(value.priority))) return false
   if (value.status !== 'open' && value.status !== 'closed') return false

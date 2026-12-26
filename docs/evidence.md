@@ -194,3 +194,16 @@
 - Why that model: not recorded
 - Codex capability: Git operations, test and build execution, and deployment verification
 - Tokens: not recorded
+
+## 2026-12-26 10:44:44 +05:30
+
+- Date: 2026-12-26
+- Time: 10:44:44 +05:30
+- Stage: Feature templates and machine name
+- Prompt: First commit the pending docs/evidence.md entry on main and push. Then create a branch called feature-templates and add issue templates, a fictional company header, and an optional machine name with suggestions, list and report display, and compatibility with previously saved data. Update docs/problem.md, docs/plan.md, README if present, and docs/evidence.md; add tests, run tests and build, commit as "Add issue templates and machine name", push, and open a pull request without merging.
+- Result: Committed and pushed the pending evidence entry on `main` as `c3ae24b`. Created `feature-templates`. Added eight editable issue presets, the `XYZ Manufacturing` header from one config constant, and an optional free-typed machine name with fictional suggestions. Existing schema-version-1 data without a machine name remains valid. Updated the requested docs. `npm.cmd test` passed (9 files, 50 tests); `npm.cmd run build` passed. Feature commit, push, and pull request outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Git operations, repository code and document editing, test and build execution
+- Tokens: not recorded

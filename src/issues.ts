@@ -2,6 +2,7 @@ import type { AppData, Issue, Priority, ShiftRef } from './types'
 
 export type IssueInput = {
   lineId: string
+  machineName?: string
   owner: string
   priority: Priority
   closingNote?: string
@@ -25,6 +26,7 @@ function required(value: string, label: string): string {
 export function createIssue(input: IssueInput, shift: ShiftRef, now: Date, id: string): Issue {
   const lineId = required(input.lineId, 'Line')
   const owner = required(input.owner, 'Owner')
+  const machineName = input.machineName?.trim()
   required(id, 'Issue ID')
   if (!['low', 'medium', 'high'].includes(input.priority)) throw new Error('Choose a priority.')
   if (Number.isNaN(now.getTime())) throw new Error('Invalid time.')
@@ -33,6 +35,7 @@ export function createIssue(input: IssueInput, shift: ShiftRef, now: Date, id: s
   if (input.closingNote !== undefined && !note) throw new Error('Closing note is required.')
   const base = {
     id, lineId, owner, priority: input.priority, originShift: shift,
+    ...(machineName ? { machineName } : {}),
     createdAt: now.toISOString(), status: note ? 'closed' as const : 'open' as const,
     ...(note ? { closingNote: note, closedAt: now.toISOString() } : {}),
   }
