@@ -233,3 +233,16 @@
 - Why that model: not recorded
 - Codex capability: Repository editing, regression test execution, and build verification
 - Tokens: not recorded
+
+## 2026-12-26 13:18:39 +05:30
+
+- Date: 2026-12-26
+- Time: 13:18:39 +05:30
+- Stage: Feature template fix verification
+- Prompt: Switch to feature-templates. Confirm the P2 template fix is committed and pushed; if not, apply it, add a test, commit and push. Run tests and the build.
+- Result: Switched to `feature-templates` and fetched its remote ref. Local `HEAD` and `origin/feature-templates` both pointed to `2bc3f31bfa0b3f6aae400ff37ca200d90e618ede`, commit `Fix template clearing entered amounts`. Its DOM regression test checks that minutes and quantity remain in their own fields after switching template types. `npm.cmd test` passed (10 files, 52 tests), and `npm.cmd run build` passed. No code fix was needed.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Git verification, test and build execution, and repository document editing
+- Tokens: not recorded
