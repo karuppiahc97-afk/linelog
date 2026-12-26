@@ -15,6 +15,12 @@ export class StorageWriteError extends Error {
   }
 }
 
+export class StorageConflictError extends Error {
+  constructor() {
+    super('LineLog data changed in another tab. Reload this page before saving again.')
+  }
+}
+
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -41,13 +47,14 @@ function issue(value: unknown): boolean {
   if (!shift(value.originShift) || !timestamp(value.createdAt)) return false
   if (!['low', 'medium', 'high'].includes(String(value.priority))) return false
   if (value.status !== 'open' && value.status !== 'closed') return false
+  if (value.status === 'open' && (value.closedAt !== undefined || value.closingNote !== undefined)) return false
   if (value.status === 'closed' && (!timestamp(value.closedAt) || !text(value.closingNote))) return false
   if (value.kind === 'downtime') {
     return text(value.reason) && typeof value.minutes === 'number' && Number.isFinite(value.minutes) && value.minutes > 0
   }
   if (value.kind === 'defect') {
     return text(value.defectType) && typeof value.quantity === 'number'
-      && Number.isInteger(value.quantity) && value.quantity > 0
+      && Number.isSafeInteger(value.quantity) && value.quantity > 0
   }
   return false
 }
@@ -63,17 +70,28 @@ function shiftStart(value: unknown): boolean {
 }
 
 export function isAppData(value: unknown): value is AppData {
-  return record(value) && value.schemaVersion === SCHEMA_VERSION
-    && Array.isArray(value.issues) && value.issues.every(issue)
-    && Array.isArray(value.acknowledgements) && value.acknowledgements.every(acknowledgement)
-    && Array.isArray(value.shiftStarts) && value.shiftStarts.every(shiftStart)
+  if (!record(value) || value.schemaVersion !== SCHEMA_VERSION
+    || !Array.isArray(value.issues) || !Array.isArray(value.acknowledgements)
+    || !Array.isArray(value.shiftStarts)) return false
+  if (!value.issues.every(issue) || !value.acknowledgements.every(acknowledgement)
+    || !value.shiftStarts.every(shiftStart)) return false
+  const issues = value.issues as AppData['issues']
+  const acknowledgements = value.acknowledgements as AppData['acknowledgements']
+  const starts = value.shiftStarts as AppData['shiftStarts']
+  const unique = (keys: string[]) => new Set(keys).size === keys.length
+  return unique(issues.map((item) => item.id))
+    && unique(acknowledgements.map((item) => item.id))
+    && unique(starts.map((item) => `${item.lineId}:${item.shift.date}:${item.shift.code}`))
+    && acknowledgements.every((ack) => issues.some((item) => item.id === ack.issueId && item.lineId === ack.lineId))
 }
 
-export function saveData(storage: Storage, data: AppData): void {
+export function saveData(storage: Storage, data: AppData, expected?: AppData): void {
   if (!isAppData(data)) throw new StorageDataError()
   try {
+    if (expected && storage.getItem(STORAGE_KEY) !== JSON.stringify(expected)) throw new StorageConflictError()
     storage.setItem(STORAGE_KEY, JSON.stringify(data))
-  } catch {
+  } catch (error) {
+    if (error instanceof StorageConflictError) throw error
     throw new StorageWriteError()
   }
 }

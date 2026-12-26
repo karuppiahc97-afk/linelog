@@ -142,3 +142,42 @@
 - Why that model: not recorded
 - Codex capability: Repository code editing, test execution, and Git operations
 - Tokens: not recorded
+
+## 2026-12-25 23:08:12 +05:30
+
+- Date: 2026-12-25
+- Time: 23:08:12 +05:30
+- Stage: Stage 5 review
+- Prompt: Stage 5: Review. Create a branch called review-fixes. Review the whole app for data loss, wrong calculations, unsafe rendering of input, accessibility and missing tests. List findings by severity first. Then fix the high and medium ones, add tests, and run tests and the build. Save findings and fixes in docs/review.md and update docs/evidence.md. Commit as "Stage 5: review fixes", push the branch and open a pull request to main. Do not merge it.
+- Result: Created review-fixes and documented severity-ordered findings in docs/review.md. Fixed stale-tab overwrite, acknowledgement history loss, old report selection, malformed storage validation, repeated action labels, and unsafe integer quantities. `npm.cmd test` passed (7 files, 44 tests); `npm.cmd run build` passed; `git diff --check` passed with line-ending warnings only. Commit, push, and pull request outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Repository code review, editing, test execution, and Git operations
+- Tokens: not recorded
+
+## 2026-12-25 23:12:49 +05:30
+
+- Date: 2026-12-25
+- Time: 23:12:49 +05:30
+- Stage: Stage 5 review publication
+- Prompt: Commit as "Stage 5: review fixes", push the review-fixes branch, and open a pull request to main without merging it.
+- Result: Commit `382bbe2` was pushed to `origin/review-fixes`. GitHub pull request [#1](https://github.com/karuppiahc97-afk/linelog/pull/1) was opened from review-fixes into main and observed as Open; it was not merged.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Git operations and browser interaction
+- Tokens: not recorded
+
+## 2026-12-26 10:33:33 +05:30
+
+- Date: 2026-12-26
+- Time: 10:33:33 +05:30
+- Stage: PR #1 review comment check
+- Prompt: Read the review comments on PR #1. Fix the valid ones on review-fixes, explain any you reject, record both in docs/review.md and docs/evidence.md, then push.
+- Result: Checked PR #1 conversation comments, submitted reviews, and inline comments through the GitHub API. Only the owner's `@codex review` request was present. No findings were available to accept, reject, fix, or test. Recorded the pending status in `docs/review.md`. Commit and push outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: GitHub review inspection and repository document editing
+- Tokens: not recorded

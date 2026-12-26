@@ -1,11 +1,18 @@
 import { compareShifts } from './issues'
+import { getShift } from './shift'
 import type { AppData, Issue, ShiftRef } from './types'
 
 export function reportIssues(data: AppData, lineId: string, shift: ShiftRef): Issue[] {
-  return data.issues.filter((issue) => issue.lineId === lineId && (
-    compareShifts(issue.originShift, shift) === 0
-    || (compareShifts(issue.originShift, shift) < 0 && issue.status === 'open')
-  ))
+  return data.issues.flatMap((issue) => {
+    if (issue.lineId !== lineId || compareShifts(issue.originShift, shift) > 0) return []
+    const closedShift = issue.closedAt ? getShift(new Date(issue.closedAt)) : undefined
+    if (closedShift && compareShifts(closedShift, shift) < 0
+      && compareShifts(issue.originShift, shift) < 0) return []
+    if (closedShift && compareShifts(closedShift, shift) > 0) {
+      return [{ ...issue, status: 'open' as const, closedAt: undefined, closingNote: undefined }]
+    }
+    return [issue]
+  })
 }
 
 function issueLine(issue: Issue): string {
@@ -27,7 +34,7 @@ export function handoverReport(data: AppData, lineId: string, lineName: string, 
     `Open for next leader (${open.length})`,
     ...(open.length ? open.map(issueLine) : ['- None']),
     '',
-    `Closed issues first logged in this shift (${closed.length})`,
+    `Closed by the end of this shift (${closed.length})`,
     ...(closed.length ? closed.map(issueLine) : ['- None']),
   ].join('\n')
 }

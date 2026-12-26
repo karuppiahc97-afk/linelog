@@ -40,4 +40,15 @@ describe('handover report', () => {
     const empty = { ...base, issues: [] }
     expect(handoverReport(empty, 'line-1', 'Line 1', B)).toContain('Open for next leader (0)\n- None')
   })
+
+  it('keeps a carried issue in an earlier handover after it is closed later', () => {
+    const later = new Date(2026, 0, 1, 23, 0)
+    const closedLater = closeIssue(data(), 'old-open', 'Repaired guard', later)
+    const earlierReport = handoverReport(closedLater, 'line-1', 'Line 1', B)
+    expect(earlierReport).toContain('Open for next leader (2)')
+    expect(earlierReport).toContain('Jam, 12 min')
+    expect(earlierReport).not.toContain('Repaired guard')
+    const c: ShiftRef = { date: '2026-01-01', code: 'C' }
+    expect(handoverReport(closedLater, 'line-1', 'Line 1', c)).toContain('Repaired guard')
+  })
 })
