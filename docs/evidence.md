@@ -272,3 +272,20 @@
 - Why that model: not recorded
 - Codex capability: Git merge conflict resolution, repository document editing, test and build execution
 - Tokens: not recorded
+
+## 2026-12-26 14:36:51 +05:30
+
+- Date: 2026-12-26
+- Time: 14:36:51 +05:30
+- Stage: User-reported settings note
+- Prompt: Add a note to docs/evidence.md labelled "User-reported settings, added later". I will list the model and effort I actually selected for each stage and why: [fill in]. Leave anything I don't remember as "not recorded". Don't edit earlier entries. Commit and push.
+- Result: Appended a separate note for user-selected settings. The prompt supplied no stage-specific values, so the note records those values as `not recorded`. Earlier entries were not edited. Commit and push outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Repository document editing and Git operations
+- Tokens: not recorded
+
+## User-reported settings, added later
+
+No stage-by-stage selections were supplied in this request. For each stage in this log, the user-selected model, user-selected effort, and reason for that selection are **not recorded**. Add any settings the user later reports here without changing the original entries.
