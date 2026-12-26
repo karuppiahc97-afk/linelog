@@ -1,9 +1,11 @@
 # linelog
 Shift handover app for factory lines: log downtime and defects, carry open issues forward, and require the next shift to acknowledge them. Built with Codex.
 
+The header uses the fictional company `XYZ Manufacturing`. Tap an issue template to prefill its type and reason, then edit the text and enter minutes or quantity. A machine name is optional: choose a fictional suggestion or type your own. The issue list and handover report show it with the line. Existing saved issues without machine names still load.
+
 ## Run locally
 
-Use Node.js 24 or newer. In PowerShell:
+Use Node.js 24.15 or newer. In PowerShell:
 
 ```powershell
 npm.cmd ci

@@ -13,7 +13,7 @@ Both leaders use the same shared phone, tablet, or PC and the same browser on th
 
 ## User flow
 
-1. The outgoing leader selects the line and current shift, then logs each downtime or defect as one issue. They give it an owner and priority. An issue fixed immediately may be closed with a closing note.
+1. The outgoing leader selects the line and current shift, then logs each downtime or defect as one issue. They can tap a template to prefill the type and reason, edit the text, and enter minutes or quantity. They may enter a machine name, then give the issue an owner and priority. An issue fixed immediately may be closed with a closing note.
 2. The outgoing leader reviews open issues and creates a handover report with one action to copy or print it.
 3. At the next shift, the incoming leader sees every issue still open for that line, including issues from earlier shifts. They enter their name and acknowledge each open issue. Each acknowledgement records the name, timestamp, and shift.
 4. **Start shift** becomes available only when a name is entered and every open issue has been acknowledged for this new shift. If no issues are open, a name is sufficient.
@@ -22,6 +22,9 @@ Both leaders use the same shared phone, tablet, or PC and the same browser on th
 ## Features
 
 - One issue record type, with line, first-logged shift and date, owner, priority, status (`open` or `closed`), and closing note. Downtime issues also have reason and minutes; defect issues have type and quantity.
+- Eight optional issue templates prefill type and reason or defect type. The user can edit the text and must enter minutes or quantity.
+- Optional free-typed machine name with fictional suggestions (`Press-01`, `Weld-02`, `CNC-03`), shown alongside the line in issue lists and handover reports. Older saved issues without a machine name remain valid.
+- A header shows the fictional company name, `XYZ Manufacturing`.
 - Shifts: A 06:00–14:00, B 14:00–22:00, C 22:00–06:00. Shift C uses the date on which it begins at 22:00, including entries after midnight.
 - Open-issue carry-forward and acknowledgement history for each line and shift.
 - Pareto charts for downtime minutes by reason and defect quantity by type. Each issue contributes once, under its first-logged shift, even if it carries forward.
@@ -31,7 +34,7 @@ Both leaders use the same shared phone, tablet, or PC and the same browser on th
 
 ## Out of scope
 
-Login, authentication, backend, database, cross-device syncing, machine or PLC connections, and notifications.
+Login, authentication, backend, database, cross-device syncing, machine or PLC connections, and notifications. The machine name is a typed label, not a connection to equipment.
 
 ## Assumptions
 
@@ -61,6 +64,9 @@ Login, authentication, backend, database, cross-device syncing, machine or PLC c
 8. The handover report for a selected line and shift is generated with one action and can be copied or printed. It shows the line, shift, relevant issue details, and unresolved issues for the next leader.
 9. Fictional sample data can be loaded. Reset clears the current browser's LineLog data and restores that sample data.
 10. The app runs as a static site on GitHub Pages without a backend and remains usable on a phone-sized viewport.
+11. Tapping any issue template fills the correct type and reason or defect type without filling minutes or quantity. The fields remain editable before saving.
+12. The header displays `XYZ Manufacturing`. A user can select a suggested machine name or type another one; it appears with the line in the issue list and handover report.
+13. An existing saved document without machine names loads without losing issues, acknowledgements, or shift starts.
 
 ## Stage 4 acceptance check
 
@@ -80,3 +86,5 @@ Status reflects the automated tests, the live deployment check, and the user's r
 | 10. Static GitHub Pages and phone use | Passed | Live Pages site and successful deployment workflow verified; user reported manual testing worked. |
 
 See [testing.md](testing.md) for the bug and fix record. No criterion was marked failed after the fixes and checks above.
+
+Criteria 11–13 were added after the Stage 4 acceptance check and are verified separately in the feature branch.

@@ -1,4 +1,5 @@
 import './styles.css'
+import { COMPANY_NAME } from './config'
 import { acknowledgeIssue, acknowledgementFor, canStartShift, closeIssue, createIssue, openIssues, shiftStartFor, startShift, type IssueInput } from './issues'
 import { getShift, shiftHours } from './shift'
 import { loadData, resetData, saveData, StorageDataError } from './storage'
@@ -119,6 +120,10 @@ function render(): void {
   const header = document.createElement('header')
   header.className = 'topbar'
   header.innerHTML = '<div class="brand">LineLog</div><p>Shift handover, kept in view.</p>'
+  const company = document.createElement('p')
+  company.className = 'company-name'
+  company.textContent = COMPANY_NAME
+  header.prepend(company)
   const main = document.createElement('main')
   main.className = 'layout'
   main.innerHTML = `
@@ -182,7 +187,7 @@ function render(): void {
           update({ ...data!, issues: [...data!.issues, issue] }, 'Issue saved.', currentShift)
         } catch (error) { return errorMessage(error) }
       }),
-      issueList(data, selectedLine, selectedShift, (id, note) => {
+      issueList(data, selectedLine, lines.find((line) => line.id === selectedLine)!.name, selectedShift, (id, note) => {
         try { update(closeIssue(data!, id, note, new Date()), 'Issue closed.') }
         catch (error) { message = errorMessage(error); render() }
       }),

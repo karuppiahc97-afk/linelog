@@ -195,6 +195,45 @@
 - Codex capability: Git operations, test and build execution, and deployment verification
 - Tokens: not recorded
 
+## 2026-12-26 10:44:44 +05:30
+
+- Date: 2026-12-26
+- Time: 10:44:44 +05:30
+- Stage: Feature templates and machine name
+- Prompt: First commit the pending docs/evidence.md entry on main and push. Then create a branch called feature-templates and add issue templates, a fictional company header, and an optional machine name with suggestions, list and report display, and compatibility with previously saved data. Update docs/problem.md, docs/plan.md, README if present, and docs/evidence.md; add tests, run tests and build, commit as "Add issue templates and machine name", push, and open a pull request without merging.
+- Result: Committed and pushed the pending evidence entry on `main` as `c3ae24b`. Created `feature-templates`. Added eight editable issue presets, the `XYZ Manufacturing` header from one config constant, and an optional free-typed machine name with fictional suggestions. Existing schema-version-1 data without a machine name remains valid. Updated the requested docs. `npm.cmd test` passed (9 files, 50 tests); `npm.cmd run build` passed. Feature commit, push, and pull request outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Git operations, repository code and document editing, test and build execution
+- Tokens: not recorded
+
+## 2026-12-26 10:46:07 +05:30
+
+- Date: 2026-12-26
+- Time: 10:46:07 +05:30
+- Stage: Feature templates publication
+- Prompt: Commit as "Add issue templates and machine name", push and open a pull request. Do not merge.
+- Result: Committed the feature as `bb394a4`, pushed `feature-templates` to `origin`, and opened [pull request #2](https://github.com/karuppiahc97-afk/linelog/pull/2) into `main`. The pull request was observed as open and not a draft; it was not merged.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Git operations and GitHub pull request creation
+- Tokens: not recorded
+
+## 2026-12-26 13:06:00 +05:30
+
+- Date: 2026-12-26
+- Time: 13:06:00 +05:30
+- Stage: Local Codex review fix
+- Prompt: Fix the P2 finding on feature-templates: selecting a template must keep minutes or quantity already entered, with each value remaining in its own field when switching types. Add a test that fails before and passes after, run all tests and build, document the finding and fix in docs/review.md and docs/evidence.md as a local Codex review, commit as "Fix template clearing entered amounts" and push.
+- Result: Added a DOM interaction test that failed before the fix because tapping a defect template erased `12.5` entered minutes. Removed the template click handler's resets of minutes and quantity. After the fix, `npm.cmd test` passed (10 files, 52 tests) and `npm.cmd run build` passed. Documented the local review in docs/review.md. Commit and push outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Repository editing, regression test execution, and build verification
+- Tokens: not recorded
+
 ## 2026-12-26 13:11:31 +05:30
 
 - Date: 2026-12-26
@@ -206,4 +245,30 @@
 - Effort: not recorded
 - Why that model: not recorded
 - Codex capability: Git operations, test and build execution, deployment verification, and repository document editing
+- Tokens: not recorded
+
+## 2026-12-26 13:18:39 +05:30
+
+- Date: 2026-12-26
+- Time: 13:18:39 +05:30
+- Stage: Feature template fix verification
+- Prompt: Switch to feature-templates. Confirm the P2 template fix is committed and pushed; if not, apply it, add a test, commit and push. Run tests and the build.
+- Result: Switched to `feature-templates` and fetched its remote ref. Local `HEAD` and `origin/feature-templates` both pointed to `2bc3f31bfa0b3f6aae400ff37ca200d90e618ede`, commit `Fix template clearing entered amounts`. Its DOM regression test checks that minutes and quantity remain in their own fields after switching template types. `npm.cmd test` passed (10 files, 52 tests), and `npm.cmd run build` passed. No code fix was needed.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Git verification, test and build execution, and repository document editing
+- Tokens: not recorded
+
+## 2026-12-26 13:34:22 +05:30
+
+- Date: 2026-12-26
+- Time: 13:34:22 +05:30
+- Stage: Feature branch merge conflict resolution
+- Prompt: PR #2 has a merge conflict in docs/evidence.md. Switch to feature-templates, commit pending changes, pull, then merge origin/main. Keep all entries from both sides in time order, give each entry its own Tokens line, remove conflict markers, preserve recorded facts, keep both changes in any other conflicts, run tests and build, commit the merge and push without force pushing.
+- Result: `feature-templates` had no pending changes and was already current when pulled. Merged `origin/main` and resolved the sole conflict in `docs/evidence.md`. Checked that all 20 unique entries from both sides were retained unchanged, in chronological order, each with one Tokens line and no conflict markers. `npm.cmd test` passed (10 files, 52 tests); `npm.cmd run build` passed; `git diff --check` passed. Merge commit and push outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Git merge conflict resolution, repository document editing, test and build execution
 - Tokens: not recorded

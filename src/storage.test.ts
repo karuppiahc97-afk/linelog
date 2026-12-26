@@ -33,6 +33,34 @@ describe('localStorage data', () => {
     expect(loadData(storage, now).issues[0].owner).toBe('Alex Sample')
   })
 
+  it('loads earlier saved issues without machine names and preserves all records', () => {
+    const storage = memoryStorage()
+    const seeded = createSampleData(now)
+    const nextShift = { date: '2026-12-26', code: 'A' as const }
+    const acknowledged = acknowledgeIssue(seeded, 'sample-downtime-1', 'line-1', nextShift, 'Sam Sample', now, 'old-ack')
+    const previous = startShift(acknowledged, 'line-1', nextShift, 'Sam Sample', now)
+    storage.setItem(STORAGE_KEY, JSON.stringify(previous))
+    const loaded = loadData(storage, now)
+    expect(loaded).toEqual(previous)
+    expect(loaded.issues.every((issue) => issue.machineName === undefined)).toBe(true)
+    loaded.issues[0].machineName = 'Press-01'
+    saveData(storage, loaded, previous)
+    expect(loadData(storage, now).issues[0].machineName).toBe('Press-01')
+    expect(loadData(storage, now).issues[1]).toEqual(previous.issues[1])
+    expect(loadData(storage, now).acknowledgements).toEqual(previous.acknowledgements)
+    expect(loadData(storage, now).shiftStarts).toEqual(previous.shiftStarts)
+  })
+
+  it('rejects a malformed machine name without changing saved data', () => {
+    const storage = memoryStorage()
+    const data = createSampleData(now)
+    saveData(storage, data)
+    const original = storage.getItem(STORAGE_KEY)
+    const invalid = { ...data, issues: [{ ...data.issues[0], machineName: 123 }, data.issues[1]] }
+    expect(() => saveData(storage, invalid as typeof data)).toThrow(StorageDataError)
+    expect(storage.getItem(STORAGE_KEY)).toBe(original)
+  })
+
   it('preserves acknowledgements and shift starts after reload', () => {
     const storage = memoryStorage()
     const data = createSampleData(now)

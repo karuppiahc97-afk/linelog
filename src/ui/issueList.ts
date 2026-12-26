@@ -1,4 +1,5 @@
 import { compareShifts } from '../issues'
+import { issueLocation } from '../issueLocation'
 import type { AppData, Issue, ShiftRef } from '../types'
 
 function label(issue: Issue): string {
@@ -7,7 +8,7 @@ function label(issue: Issue): string {
     : `${issue.defectType} · ${issue.quantity} defects`
 }
 
-export function issueList(data: AppData, lineId: string, shift: ShiftRef, onClose: (id: string, note: string) => void): HTMLElement {
+export function issueList(data: AppData, lineId: string, lineName: string, shift: ShiftRef, onClose: (id: string, note: string) => void): HTMLElement {
   const section = document.createElement('section')
   section.className = 'card'
   section.id = 'issues'
@@ -28,10 +29,12 @@ export function issueList(data: AppData, lineId: string, shift: ShiftRef, onClos
     title.textContent = label(issue)
     const detail = document.createElement('p')
     detail.textContent = `${issue.status.toUpperCase()} · ${issue.priority} priority · ${issue.owner}`
+    const location = document.createElement('p')
+    location.textContent = issueLocation(issue, lineName)
     const origin = document.createElement('p')
     origin.className = 'subtle'
     origin.textContent = `Logged in Shift ${issue.originShift.code}, ${issue.originShift.date}${compareShifts(issue.originShift, shift) < 0 ? ' · Carried forward' : ''}`
-    card.append(title, detail, origin)
+    card.append(title, location, detail, origin)
     if (issue.status === 'closed') {
       const note = document.createElement('p')
       note.textContent = `Closing note: ${issue.closingNote}`

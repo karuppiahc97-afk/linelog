@@ -31,3 +31,11 @@ Checked the [PR conversation](https://github.com/karuppiahc97-afk/linelog/pull/1
 - Accepted comments and fixes: none available to assess.
 - Rejected comments and reasons: none available to assess.
 - Code changes and verification for this request: none; review findings are pending.
+
+## Local Codex review: issue templates (2026-12-26)
+
+| Severity | Finding | Fix and check |
+| --- | --- | --- |
+| P2 | Tapping a template cleared minutes and quantity already entered in the form, even though a template should fill only the issue type and reason or defect type. | Removed the two amount resets from the template click handler. Minutes and quantity now stay in their own fields when switching between downtime and defect. A DOM interaction test failed before the fix (`12.5` minutes became blank), then passed after it. A second test checks that edited template text is saved with only the selected type's amount. |
+
+Verification after the fix: `npm.cmd test` passed (10 files, 52 tests), `npm.cmd run build` passed, and `git diff --check` passed.

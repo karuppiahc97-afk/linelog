@@ -8,6 +8,7 @@ export type IssueStatus = 'open' | 'closed'
 type IssueBase = {
   id: string
   lineId: string
+  machineName?: string
   originShift: ShiftRef
   createdAt: string
   owner: string
