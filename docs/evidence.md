@@ -326,3 +326,20 @@ Session metadata and final recorded thread token totals from JSONL sessions whos
 
 - Commit: `1e6163c` (`Stage 7-8: ship and automate`) was pushed to `origin/main`.
 - Post-push Actions run: not verified. `gh` is not installed, and the available web tools could not access the workflow runs API or live site.
+
+## 2026-12-26 15:16:42 +05:30
+
+- Date: 2026-12-26
+- Time: 15:16:42 +05:30
+- Stage: Final Codex evidence pack
+- Prompt: Create a final evidence pack using only docs, Git history, and Codex session logs scoped to the LineLog folder. Include the eight stages, session metadata, recorded model/effort reasons, capabilities, fixed bugs, a redacted chat appendix, limitations, and Claude's idea/prompt planning contribution. Record the user's manual confirmation of the latest green GitHub Actions run and the working phone site with templates and machine name.
+- Result: User-verified: the latest GitHub Actions run is green, and the live site works on the user's phone with templates and machine name. Evidence pack preparation is in progress.
+- Model: GPT-6 Luna
+- Effort: High
+- Why that model: User selected GPT-6 Luna at high effort because this is a summarising task.
+- Codex capability: Repository evidence synthesis, session metadata extraction, PDF creation, and page readability review
+- Tokens: not recorded
+
+## Final pack completion
+
+- Result update: User-verified: the latest GitHub Actions run is green and the live site works on the user's phone with templates and machine name. Created `docs/evidence-pack.pdf` (157323 bytes; 6 pages). Checked the rendered HTML print layout, PDF structure/page count, size, and source text for local paths, email addresses and credential patterns; none were found. Page-by-page raster review of the PDF itself is not verified because no PDF raster renderer is available in this environment.
