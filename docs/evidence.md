@@ -321,3 +321,8 @@ Session metadata and final recorded thread token totals from JSONL sessions whos
 - Why that model: User specified GPT-6 Luna at high effort because these are small, well-defined tasks.
 - Codex capability: Repository workflow and documentation editing, command execution, release checks, and Git operations
 - Tokens: not recorded
+
+### Post-push update
+
+- Commit: `1e6163c` (`Stage 7-8: ship and automate`) was pushed to `origin/main`.
+- Post-push Actions run: not verified. `gh` is not installed, and the available web tools could not access the workflow runs API or live site.
