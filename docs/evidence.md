@@ -234,6 +234,19 @@
 - Codex capability: Repository editing, regression test execution, and build verification
 - Tokens: not recorded
 
+## 2026-12-26 13:11:31 +05:30
+
+- Date: 2026-12-26
+- Time: 13:11:31 +05:30
+- Stage: Main tests, build, and Pages verification
+- Prompt: Switch to main, pull, run tests and the build, and confirm the Pages deployment succeeded. Record the result in docs/evidence.md, commit and push.
+- Result: Switched to `main`; `git pull --ff-only origin main` reported already up to date at `c3ae24ba455116d4f5864f3c8fb3a3a967643dfa`. `npm.cmd test` passed (7 files, 44 tests), and `npm.cmd run build` passed. GitHub Pages workflow run `51901180408` for that commit completed successfully; the live site returned HTTP 200 and referenced the same built asset names. This evidence entry's commit and push outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Git operations, test and build execution, deployment verification, and repository document editing
+- Tokens: not recorded
+
 ## 2026-12-26 13:18:39 +05:30
 
 - Date: 2026-12-26
@@ -245,4 +258,17 @@
 - Effort: not recorded
 - Why that model: not recorded
 - Codex capability: Git verification, test and build execution, and repository document editing
+- Tokens: not recorded
+
+## 2026-12-26 13:34:22 +05:30
+
+- Date: 2026-12-26
+- Time: 13:34:22 +05:30
+- Stage: Feature branch merge conflict resolution
+- Prompt: PR #2 has a merge conflict in docs/evidence.md. Switch to feature-templates, commit pending changes, pull, then merge origin/main. Keep all entries from both sides in time order, give each entry its own Tokens line, remove conflict markers, preserve recorded facts, keep both changes in any other conflicts, run tests and build, commit the merge and push without force pushing.
+- Result: `feature-templates` had no pending changes and was already current when pulled. Merged `origin/main` and resolved the sole conflict in `docs/evidence.md`. Checked that all 20 unique entries from both sides were retained unchanged, in chronological order, each with one Tokens line and no conflict markers. `npm.cmd test` passed (10 files, 52 tests); `npm.cmd run build` passed; `git diff --check` passed. Merge commit and push outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Git merge conflict resolution, repository document editing, test and build execution
 - Tokens: not recorded
