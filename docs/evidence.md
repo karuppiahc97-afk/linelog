@@ -308,3 +308,16 @@ Session metadata and final recorded thread token totals from JSONL sessions whos
 - Why that model: User specified GPT-6 Luna at high effort because documentation is a small, well-defined task.
 - Codex capability: Repository documentation editing, command and link verification, test execution, build verification, and Git operations
 - Tokens: not recorded
+
+## 2026-12-26 14:59 +05:30
+
+- Date: 2026-12-26
+- Time: 14:59 +05:30
+- Stage: Stages 7 and 8: Ship and Automate
+- Prompt: Confirm main and the working tree, run npm ci, tests, and build, verify GitHub Pages and README links/commands, update GitHub Actions for push and pull request checks with main-only deployment, create and run a release-check skill, record results, commit as "Stage 7-8: ship and automate", and push.
+- Result: Initial `git status --short --branch` showed a clean `main` tracking `origin/main`; `git pull --ff-only origin main` could not read `.git/FETCH_HEAD` because of workspace permissions, so up-to-date status is not verified. `npm.cmd ci` passed; `npm.cmd test` passed (10 files, 52 tests); `npm.cmd run build` passed. Updated `.github/workflows/pages.yml` to run checks on pushes and pull requests and gate deployment to main after checks pass. Added and ran `.agents/skills/release-check/SKILL.md`: secret scan found no matching files; README local links and package commands passed. The live URL and latest Pages deployment are not verified because the URL was inaccessible from available network tools. The requested post-push workflow run is not verified because no push has occurred. Commit and push outcome: not recorded.
+- Model: GPT-6 Luna
+- Effort: High
+- Why that model: User specified GPT-6 Luna at high effort because these are small, well-defined tasks.
+- Codex capability: Repository workflow and documentation editing, command execution, release checks, and Git operations
+- Tokens: not recorded
