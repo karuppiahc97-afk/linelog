@@ -272,3 +272,16 @@
 - Why that model: not recorded
 - Codex capability: Git merge conflict resolution, repository document editing, test and build execution
 - Tokens: not recorded
+
+## 2026-12-26 14:41:11 +05:30
+
+- Date: 2026-12-26
+- Time: 14:41:11 +05:30
+- Stage: Main feature and Pages verification
+- Prompt: Switch to main, pull, run tests and the build, and confirm the Pages deployment succeeded and includes the templates and machine name. Record it in docs/evidence.md, commit and push.
+- Result: Switched to `main` and fast-forward pulled commit `28aef2703f657dbd5957ba4e8003bd91edf187c9`, which includes the template and machine-name source changes. `npm.cmd test` passed (10 files, 52 tests); `npm.cmd run build` passed. GitHub Pages workflow run `51925768098` for that commit completed successfully. The live site and JavaScript asset returned HTTP 200; its HTML matched the local build, and the live JavaScript contained all eight template labels, the optional machine field and three fictional suggestions, and `XYZ Manufacturing`. This entry's commit and push outcome: not recorded.
+- Model: GPT-6
+- Effort: not recorded
+- Why that model: not recorded
+- Codex capability: Git operations, test and build execution, live deployment verification, and repository document editing
+- Tokens: not recorded
