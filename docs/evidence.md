@@ -285,3 +285,13 @@
 - Why that model: not recorded
 - Codex capability: Git operations, test and build execution, live deployment verification, and repository document editing
 - Tokens: not recorded
+
+## From session logs, added later
+
+Session metadata and final recorded thread token totals from JSONL sessions whose recorded working directory was `C:\Users\karup\linelog`:
+
+- Date: 2026-12-25; Time: 2026-12-25T15:18:08.054Z; Stage: not recorded; Model: gpt-6-sol; Reasoning effort: not recorded; Tokens: 22936855
+- Date: 2026-12-26; Time: 2026-12-26T04:55:24.194Z; Stage: not recorded; Model: gpt-6-sol; Reasoning effort: not recorded; Tokens: 19059726
+- Date: 2026-12-26; Time: 2026-12-26T04:59:37.724Z; Stage: not recorded; Model: codex-auto-review; Reasoning effort: not recorded; Tokens: 4545943
+- Date: 2026-12-26; Time: 2026-12-26T07:28:59.763Z; Stage: not recorded; Model: gpt-6-sol; Reasoning effort: not recorded; Tokens: 83295
+- Date: 2026-12-26; Time: 2026-12-26T09:15:14.829Z; Stage: not recorded; Model: gpt-6-luna; Reasoning effort: not recorded; Tokens: 163311
