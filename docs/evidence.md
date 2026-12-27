@@ -356,3 +356,16 @@ Session metadata and final recorded thread token totals from JSONL sessions whos
 - Why that model: User selected GPT-6 Luna at high effort for this summarizing evidence-pack task.
 - Codex capability: Session-log filtering, redaction, project evidence synthesis, PDF generation and structural review
 - Tokens: not recorded
+
+## 2026-12-27 21:32:37 +05:30
+
+- Date: 2026-12-27
+- Time: 21:32:37 +05:30
+- Stage: Rebuild and verify Codex evidence pack
+- Prompt: Rebuild `docs/evidence-pack.pdf` with all recorded project prompts and public replies, session metadata, eight stages, bugs, limitations, the Claude note, specified exclusions and redactions, and zero matches for four specified search strings; commit and push.
+- Result: Rebuilt the PDF from LineLog-scoped Codex session logs and project records. It contains 152 distinct public messages through the stated cutoff, 27 pages, and 109721 bytes. The session table includes six sessions and token totals; transcripts from two `codex-auto-review` automatic safety checks are omitted. Per-message token counts and capability are marked `not recorded` where unavailable. Extracted PDF text had zero case-insensitive matches for `tool exec`, `APPROVAL REQUEST`, `Users`, and `chokkalingam`; scans also found zero Windows paths, emails, environment block tags, or account-name leaks outside permitted repository and live URLs. Representative pages were rasterized and visually reviewed. Commit and push outcome: not recorded at the time of this entry.
+- Model: gpt-6-sol
+- Effort: medium
+- Why that model: not recorded
+- Codex capability: Session-log filtering, redaction, PDF generation, PDF text and layout verification, and Git operations
+- Tokens: not recorded
