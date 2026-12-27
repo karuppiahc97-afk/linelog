@@ -343,3 +343,16 @@ Session metadata and final recorded thread token totals from JSONL sessions whos
 ## Final pack completion
 
 - Result update: User-verified: the latest GitHub Actions run is green and the live site works on the user's phone with templates and machine name. Created `docs/evidence-pack.pdf` (157323 bytes; 6 pages). Checked the rendered HTML print layout, PDF structure/page count, size, and source text for local paths, email addresses and credential patterns; none were found. Page-by-page raster review of the PDF itself is not verified because no PDF raster renderer is available in this environment.
+
+## 2026-12-27 21:00:18 +05:30
+
+- Date: 2026-12-27
+- Time: 21:00:18 +05:30
+- Stage: Complete conversation evidence pack
+- Prompt: Expand the LineLog Codex evidence pack to cover all project work and every chat/response, with timestamps, model, effort, tokens and capability, while redacting secrets and private data.
+- Result: Rebuilt `docs/evidence-pack.pdf` with the eight-stage project record and a redacted transcript of all 312 user messages and assistant commentary/final responses found in six readable JSONL sessions whose recorded working directory matched this repository. Per-session date/time, model, recorded effort values and final thread token totals are tabulated. Capability is marked not recorded in session metadata and summarized from repository evidence by stage. Internal reasoning, system/developer instructions, tool calls and tool outputs are excluded. Credential, email, user-ID and absolute-path scans found no unredacted matches. The current session log was not present in the session directory during generation. The PDF is 1,473,229 bytes and eight pages. Page-by-page raster review of the PDF is not verified because a PDF raster renderer is unavailable.
+- Model: GPT-6 Luna
+- Effort: High
+- Why that model: User selected GPT-6 Luna at high effort for this summarizing evidence-pack task.
+- Codex capability: Session-log filtering, redaction, project evidence synthesis, PDF generation and structural review
+- Tokens: not recorded
